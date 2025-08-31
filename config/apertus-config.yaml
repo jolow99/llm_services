@@ -1,0 +1,25 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0.
+
+servingEngineSpec:
+  runtimeClassName: ""
+  vllmApiKey: # TODO Adapt with your VLLM API KEY
+  modelSpec:
+  - name: "model-name" # TODO Fill in the model name
+    repository: # TODO Fill in the docker registry
+    tag: "latest"
+    modelURL: "/models/model-name" # TODO Adapt the model name
+    replicaCount: 1
+
+    requestCPU: 10
+    requestMemory: "16Gi"
+    requestGPU: 1 # TODO Adapt this once we have access to p4/p5 instances
+
+    extraVolumes:
+      - name: s3-storage
+        persistentVolumeClaim:
+          claimName: s3-pvc
+    
+    extraVolumeMounts:
+      - name: s3-storage
+        mountPath: /models
